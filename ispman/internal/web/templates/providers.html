@@ -1,0 +1,44 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>Provedores (Multi-Tenant Dinâmico)</h1>
+  <a href="/providers/new" class="btn btn-primary">+ Novo Provedor</a>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Slug</th>
+        <th>Nome</th>
+        <th>Domínio</th>
+        <th>Modo RADIUS</th>
+        <th>Prefixo / Realm</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .List}}
+      <tr>
+        <td class="mono">{{.Slug}}</td>
+        <td><strong>{{.Name}}</strong></td>
+        <td class="mono">{{.Domain}}</td>
+        <td><span class="badge badge-neutral">{{.RadiusUsernameMode}}</span></td>
+        <td class="mono">
+          {{if eq .RadiusUsernameMode "prefix"}}{{.RadiusPrefix}}{{else if eq .RadiusUsernameMode "realm"}}@{{.RadiusRealm}}{{else}}-{{end}}
+        </td>
+        <td>
+          {{if .Active}}<span class="badge badge-active">Ativo</span>{{else}}<span class="badge badge-canceled">Inativo</span>{{end}}
+        </td>
+        <td>
+          <a href="/providers/{{.ID}}/edit" class="btn btn-sm">Editar</a>
+          <form class="inline-form" method="POST" action="/providers/{{.ID}}/resync">
+            <button type="submit" class="btn btn-sm btn-warning">Re-sincronizar RADIUS</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

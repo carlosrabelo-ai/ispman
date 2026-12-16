@@ -1,0 +1,37 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>RADIUS — IPs Fixos Alocados ({{.Provider.Name}})</h1>
+  <div>
+    <a href="/radius/online" class="btn">On-line</a>
+    <a href="/radius/ips" class="btn btn-primary">IPs Fixos (radreply)</a>
+  </div>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>IP Fixo</th>
+        <th>Login</th>
+        <th>RADIUS User</th>
+        <th>Assinante</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .List}}
+      <tr>
+        <td class="mono"><strong>{{.IP}}</strong></td>
+        <td class="mono">{{.Username}}</td>
+        <td class="mono">{{.RadiusUsername}}</td>
+        <td><a href="/subscribers/{{.SubscriberID}}/edit">{{.Name}}</a></td>
+        <td><span class="badge badge-{{.Status}}">{{.Status}}</span></td>
+      </tr>
+      {{else}}
+      <tr><td colspan="5" style="text-align:center;color:#64748b;">Nenhum IP fixo configurado em radreply.</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+  <p style="margin-bottom:0;color:#64748b;"><strong>Total de IPs fixos:</strong> {{len .List}}</p>
+</div>
+{{end}}

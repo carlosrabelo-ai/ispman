@@ -1,0 +1,36 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>{{.ListTitle}} — {{.Provider.Name}}</h1>
+  <a href="/reports" class="btn">Voltar aos Relatórios</a>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Login</th>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Contrato</th>
+        <th>Inscrição</th>
+        <th>Plano</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .List}}
+      <tr>
+        <td class="mono"><a href="/subscribers/{{.ID}}/edit">{{.Username}}</a></td>
+        <td>{{.Name}}</td>
+        <td class="mono">{{.Phone1}}</td>
+        <td class="mono">{{.ContractNumber}}</td>
+        <td class="mono">{{.EnrolledAt.Format "2006-01-02"}}</td>
+        <td>{{.PlanName}}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="6" style="text-align:center;color:#64748b;">Nenhum registro encontrado.</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+  <p style="margin-bottom:0;color:#64748b;"><strong>Total:</strong> {{len .List}}</p>
+</div>
+{{end}}

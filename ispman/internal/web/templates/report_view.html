@@ -1,0 +1,54 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>{{.Result.Title}} — {{.Provider.Name}}</h1>
+  <a href="/reports" class="btn">Todos os Relatórios</a>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Descrição</th>
+        {{if .Result.Rows}}{{if (index .Result.Rows 0).Extra}}<th>Detalhes</th>{{end}}{{end}}
+        <th class="num">Quantidade</th>
+        {{if .Result.HasValue}}<th class="num">Valor Mensal</th>{{end}}
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Result.Rows}}
+      <tr>
+        <td>
+          {{if .FilterName}}
+            <a href="/reports/list?{{.FilterName}}={{urlquery .FilterVal}}"><strong>{{.Label}}</strong></a>
+          {{else}}
+            <strong>{{.Label}}</strong>
+          {{end}}
+        </td>
+        {{if $.Result.Rows}}{{if (index $.Result.Rows 0).Extra}}<td class="mono">{{.Extra}}</td>{{end}}{{end}}
+        <td class="num">{{.Count}}</td>
+        {{if $.Result.HasValue}}<td class="num">{{formatMoney .TotalValue}}</td>{{end}}
+      </tr>
+      {{else}}
+      <tr><td colspan="4" style="text-align:center;color:#64748b;">Sem registros para este relatório.</td></tr>
+      {{end}}
+    </tbody>
+    <tfoot>
+      <tr>
+        <th>TOTAL</th>
+        {{if .Result.Rows}}{{if (index .Result.Rows 0).Extra}}<th></th>{{end}}{{end}}
+        <th class="num">{{.Result.TotalCount}}</th>
+        {{if .Result.HasValue}}<th class="num">{{formatMoney .Result.TotalValue}}</th>{{end}}
+      </tr>
+    </tfoot>
+  </table>
+  {{if .Result.HasAverage}}
+    <p style="margin-bottom:0;color:#64748b;"><strong>Média mensal:</strong> {{printf "%.1f" .Result.Average}}</p>
+  {{end}}
+  {{if eq .Result.Type "tpla"}}
+    <p style="margin-bottom:0;color:#64748b;">
+      <strong>Bloqueados:</strong> {{.Result.BlockedSum}} ·
+      <strong>Cancelados:</strong> {{.Result.CanceledSum}}
+    </p>
+  {{end}}
+</div>
+{{end}}

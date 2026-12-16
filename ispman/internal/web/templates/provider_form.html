@@ -1,0 +1,108 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>{{if .Item.ID}}Editar Provedor: {{.Item.Name}}{{else}}Novo Provedor{{end}}</h1>
+  <a href="/providers" class="btn">Voltar</a>
+</div>
+
+<div class="card">
+  <form method="POST" action="{{if .Item.ID}}/providers/{{.Item.ID}}/edit{{else}}/providers/new{{end}}">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Slug (identificador)</label>
+        <input type="text" name="slug" value="{{.Item.Slug}}" required placeholder="ex: novanet">
+      </div>
+      <div class="form-field">
+        <label>Nome Fantasia</label>
+        <input type="text" name="name" value="{{.Item.Name}}" required placeholder="NovaNet Internet">
+      </div>
+      <div class="form-field">
+        <label>Domínio</label>
+        <input type="text" name="domain" value="{{.Item.Domain}}" required placeholder="novanet.com.br">
+      </div>
+      <div class="form-field">
+        <label>Host do Painel (opcional)</label>
+        <input type="text" name="panel_host" value="{{.Item.PanelHost}}" placeholder="painel.novanet.com.br">
+      </div>
+      <div class="form-field">
+        <label>Modo de Identidade RADIUS</label>
+        <select name="radius_username_mode">
+          <option value="plain" {{if eq .Item.RadiusUsernameMode "plain"}}selected{{end}}>plain (apenas username)</option>
+          <option value="prefix" {{if eq .Item.RadiusUsernameMode "prefix"}}selected{{end}}>prefix (prefixo + username)</option>
+          <option value="realm" {{if eq .Item.RadiusUsernameMode "realm"}}selected{{end}}>realm (username@realm)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Prefixo RADIUS (se modo = prefix)</label>
+        <input type="text" name="radius_prefix" value="{{.Item.RadiusPrefix}}" placeholder="ex: nn.">
+      </div>
+      <div class="form-field">
+        <label>Realm RADIUS (se modo = realm)</label>
+        <input type="text" name="radius_realm" value="{{.Item.RadiusRealm}}" placeholder="ex: novanet.com.br">
+      </div>
+      <div class="form-field">
+        <label>URL do Logo</label>
+        <input type="text" name="logo_url" value="{{.Item.LogoURL}}" placeholder="/static/logos/micnet.gif">
+      </div>
+      <div class="form-field">
+        <label>Razão Social (Ficha)</label>
+        <input type="text" name="legal_name" value="{{.Item.LegalName}}">
+      </div>
+      <div class="form-field">
+        <label>Telefone Suporte</label>
+        <input type="text" name="support_phone" value="{{.Item.SupportPhone}}">
+      </div>
+      <div class="form-field">
+        <label>Telefone Discado / Central</label>
+        <input type="text" name="dial_phone" value="{{.Item.DialPhone}}">
+      </div>
+      <div class="form-field">
+        <label>E-mail de Contato</label>
+        <input type="email" name="contact_email" value="{{.Item.ContactEmail}}">
+      </div>
+      <div class="form-field">
+        <label>DNS Primário</label>
+        <input type="text" name="primary_dns" value="{{.Item.PrimaryDNS}}">
+      </div>
+      <div class="form-field">
+        <label>DNS Secundário</label>
+        <input type="text" name="secondary_dns" value="{{.Item.SecondaryDNS}}">
+      </div>
+      <div class="form-field">
+        <label>Servidor SMTP</label>
+        <input type="text" name="smtp_host" value="{{.Item.SMTPHost}}">
+      </div>
+      <div class="form-field">
+        <label>Servidor POP3</label>
+        <input type="text" name="pop_host" value="{{.Item.POPHost}}">
+      </div>
+      <div class="form-field">
+        <label>Website</label>
+        <input type="text" name="website_url" value="{{.Item.WebsiteURL}}">
+      </div>
+      <div class="form-field">
+        <label>URL de Downloads</label>
+        <input type="text" name="downloads_url" value="{{.Item.DownloadsURL}}">
+      </div>
+      <div class="form-field full">
+        <label>Endereço Completo (Rodapé da Ficha)</label>
+        <input type="text" name="address" value="{{.Item.Address}}">
+      </div>
+      <div class="form-field">
+        <label>CEP</label>
+        <input type="text" name="zip_code" value="{{.Item.ZipCode}}">
+      </div>
+      <div class="form-field">
+        <label>Status</label>
+        <select name="active">
+          <option value="true" {{if .Item.Active}}selected{{end}}>Ativo</option>
+          <option value="false" {{if not .Item.Active}}selected{{end}}>Inativo</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Salvar Provedor</button>
+      <a href="/providers" class="btn">Cancelar</a>
+    </div>
+  </form>
+</div>
+{{end}}

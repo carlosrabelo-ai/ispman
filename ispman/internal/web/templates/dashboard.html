@@ -1,0 +1,56 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>Painel — {{.Provider.Name}}</h1>
+  <div>
+    <span class="badge badge-neutral">Domínio: {{.Provider.Domain}}</span>
+    <span class="badge badge-neutral">RADIUS: {{.Provider.RadiusUsernameMode}}{{if .Provider.RadiusPrefix}} ({{.Provider.RadiusPrefix}}){{end}}{{if .Provider.RadiusRealm}} (@{{.Provider.RadiusRealm}}){{end}}</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-label">Assinantes Pagantes</div>
+    <div class="kpi-value">{{.Stats.ActivePayers}}</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Ativos Totais</div>
+    <div class="kpi-value">{{.Stats.ActiveTotal}}</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Bloqueados</div>
+    <div class="kpi-value" style="color:#b91c1c;">{{.Stats.BlockedCount}}</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Cancelados</div>
+    <div class="kpi-value" style="color:#1d4ed8;">{{.Stats.CanceledCount}}</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Sessões Online</div>
+    <div class="kpi-value" style="color:#15803d;">{{.Stats.OnlineCount}}</div>
+  </div>
+  {{if canViewFinancialReports .Operator.Role}}
+  <div class="kpi">
+    <div class="kpi-label">Receita Mensal Estimada</div>
+    <div class="kpi-value">{{formatMoney .Stats.MonthlyRevenue}}</div>
+  </div>
+  {{end}}
+</div>
+
+<div class="card">
+  <h2>Acesso Rápido</h2>
+  <div class="toolbar">
+    {{if canEditSubscribers .Operator.Role}}
+      <a href="/subscribers/new" class="btn btn-primary">+ Novo Assinante</a>
+    {{end}}
+    <a href="/subscribers" class="btn">Buscar Assinantes</a>
+    <a href="/radius/online" class="btn">Sessões Online (RADIUS)</a>
+    <a href="/radius/ips" class="btn">IPs Fixos (radreply)</a>
+    {{if canViewReports .Operator.Role}}
+      <a href="/reports/tpla" class="btn">Relatório de Planos</a>
+    {{end}}
+    {{if canManageAllProviders .Operator.Role}}
+      <a href="/providers" class="btn">Gerenciar Provedores</a>
+    {{end}}
+  </div>
+</div>
+{{end}}

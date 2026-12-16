@@ -1,0 +1,69 @@
+{{define "content"}}
+<div class="page-header no-print">
+  <h1>Ficha de Conexão — {{.Item.Name}}</h1>
+  <div>
+    <button onclick="window.print()" class="btn btn-primary">Imprimir Ficha</button>
+    <a href="/subscribers" class="btn">Voltar</a>
+  </div>
+</div>
+
+<div class="sheet-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+    {{if .Provider.LogoURL}}
+      <img src="{{.Provider.LogoURL}}" alt="{{.Provider.Name}}" style="max-height:64px;">
+    {{else}}
+      <h2 style="margin:0;">{{.Provider.Name}}</h2>
+    {{end}}
+    <div style="text-align:right;font-size:12px;color:#475569;">
+      Contrato: <strong>{{if .Item.ContractNumber}}{{.Item.ContractNumber}}{{else}}-{{end}}</strong><br>
+      Cadastro: {{.Item.EnrolledAt.Format "02/01/2006"}}
+    </div>
+  </div>
+
+  <p>CONTRATANTE: <strong>{{.Item.Name}}</strong></p>
+
+  <div class="sheet-grid">
+    <table>
+      <thead>
+        <tr><th colspan="2">DADOS DA CONEXÃO</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Login (Painel)</td><td class="mono">{{.Item.Username}}</td></tr>
+        <tr><td>Login RADIUS (PPPoE)</td><td class="mono"><strong>{{.Item.RadiusUsername}}</strong></td></tr>
+        {{if canEditSubscribers .Operator.Role}}
+        <tr><td>Senha</td><td class="mono"><strong>{{.Item.PasswordPlain}}</strong></td></tr>
+        {{end}}
+        <tr><td>E-mail</td><td class="mono">{{.Item.Username}}@{{.Provider.Domain}}</td></tr>
+        <tr><td>Plano</td><td>{{if .Item.PlanName}}{{.Item.PlanName}}{{else}}-{{end}}</td></tr>
+        {{if .Item.StaticIP}}<tr><td>IP Fixo</td><td class="mono">{{.Item.StaticIP}}</td></tr>{{end}}
+        {{if .Provider.DialPhone}}<tr><td>Telefone Discado</td><td>{{.Provider.DialPhone}}</td></tr>{{end}}
+        {{if .Provider.PrimaryDNS}}<tr><td>DNS Primário</td><td class="mono">{{.Provider.PrimaryDNS}}</td></tr>{{end}}
+        {{if .Provider.SecondaryDNS}}<tr><td>DNS Secundário</td><td class="mono">{{.Provider.SecondaryDNS}}</td></tr>{{end}}
+        {{if .Provider.SMTPHost}}<tr><td>Servidor SMTP</td><td class="mono">{{.Provider.SMTPHost}}</td></tr>{{end}}
+        {{if .Provider.POPHost}}<tr><td>Servidor POP3</td><td class="mono">{{.Provider.POPHost}}</td></tr>{{end}}
+        {{if .Provider.WebsiteURL}}<tr><td>Home Page</td><td class="mono">{{.Provider.WebsiteURL}}</td></tr>{{end}}
+        {{if .Provider.DownloadsURL}}<tr><td>Downloads</td><td class="mono">{{.Provider.DownloadsURL}}</td></tr>{{end}}
+      </tbody>
+    </table>
+
+    <div class="sheet-support">
+      <div>PARA INFORMAÇÕES SOBRE SUA ASSINATURA OU SUPORTE TÉCNICO USE NOSSO ATENDIMENTO:</div>
+      <strong>{{if .Provider.SupportPhone}}{{.Provider.SupportPhone}}{{else}}-{{end}}</strong>
+    </div>
+  </div>
+
+  <p style="font-size:13px;">
+    Estes dados são necessários para configurar sua conexão de acesso e programas de correio eletrônico.
+    Guarde-os em local seguro. Recomendamos a alteração periódica da senha.
+  </p>
+
+  <hr style="margin:24px 0;border:0;border-top:1px solid #cbd5e1;">
+  <div style="text-align:center;font-size:12px;color:#334155;">
+    <strong>{{if .Provider.LegalName}}{{.Provider.LegalName}}{{else}}{{.Provider.Name}}{{end}}</strong><br>
+    {{if .Provider.Address}}{{.Provider.Address}}<br>{{end}}
+    {{if .Provider.ZipCode}}CEP: {{.Provider.ZipCode}} · {{end}}
+    {{if .Provider.SupportPhone}}Telefone: {{.Provider.SupportPhone}} · {{end}}
+    {{if .Provider.ContactEmail}}Email: {{.Provider.ContactEmail}}{{end}}
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,125 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>{{if .Item.ID}}Editar Assinante: {{.Item.Username}}{{else}}Novo Assinante — {{.Provider.Name}}{{end}}</h1>
+  <a href="/subscribers" class="btn">Voltar</a>
+</div>
+
+<div class="card">
+  <form method="POST" action="{{if .Item.ID}}/subscribers/{{.Item.ID}}/edit{{else}}/subscribers/new{{end}}">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Login (username)</label>
+        <input type="text" name="username" value="{{.Item.Username}}" required placeholder="ex: joao.silva">
+      </div>
+      <div class="form-field">
+        <label>Senha PPPoE/RADIUS {{if .Item.ID}}(em branco mantém atual){{else}}(em branco gera aleatória){{end}}</label>
+        <input type="text" name="password_plain" value="{{if not .Item.ID}}{{.Item.PasswordPlain}}{{end}}" placeholder="{{if .Item.ID}}••••••••{{else}}Gerada automaticamente{{end}}">
+      </div>
+      <div class="form-field">
+        <label>Contrato</label>
+        <input type="text" name="contract_number" value="{{.Item.ContractNumber}}" maxlength="8">
+      </div>
+      <div class="form-field">
+        <label>Pessoa</label>
+        <select name="person_type">
+          <option value="F" {{if eq .Item.PersonType "F"}}selected{{end}}>FÍSICA</option>
+          <option value="J" {{if eq .Item.PersonType "J"}}selected{{end}}>JURÍDICA</option>
+        </select>
+      </div>
+      <div class="form-field full">
+        <label>Nome Completo / Razão Social</label>
+        <input type="text" name="name" value="{{.Item.Name}}" required>
+      </div>
+      <div class="form-field">
+        <label>Endereço</label>
+        <input type="text" name="address1" value="{{.Item.Address1}}">
+      </div>
+      <div class="form-field">
+        <label>Complemento</label>
+        <input type="text" name="address2" value="{{.Item.Address2}}">
+      </div>
+      <div class="form-field">
+        <label>Bairro</label>
+        <input type="text" name="neighborhood" value="{{.Item.Neighborhood}}">
+      </div>
+      <div class="form-field">
+        <label>CEP</label>
+        <input type="text" name="zip_code" value="{{.Item.ZipCode}}">
+      </div>
+      <div class="form-field">
+        <label>Cidade</label>
+        <input type="text" name="city" value="{{.Item.City}}">
+      </div>
+      <div class="form-field">
+        <label>Estado (UF)</label>
+        <input type="text" name="state" value="{{if .Item.State}}{{.Item.State}}{{else}}MT{{end}}" maxlength="2">
+      </div>
+      <div class="form-field">
+        <label>Telefone 1</label>
+        <input type="text" name="phone1" value="{{.Item.Phone1}}">
+      </div>
+      <div class="form-field">
+        <label>Telefone 2</label>
+        <input type="text" name="phone2" value="{{.Item.Phone2}}">
+      </div>
+      <div class="form-field">
+        <label>Telefone 3</label>
+        <input type="text" name="phone3" value="{{.Item.Phone3}}">
+      </div>
+      <div class="form-field">
+        <label>CPF / CNPJ</label>
+        <input type="text" name="doc1" value="{{.Item.Doc1}}">
+      </div>
+      <div class="form-field">
+        <label>RG / IE</label>
+        <input type="text" name="doc2" value="{{.Item.Doc2}}">
+      </div>
+      <div class="form-field">
+        <label>IP Fixo (Framed-IP-Address)</label>
+        <input type="text" name="static_ip" value="{{.Item.StaticIP}}" {{if not (canAssignStaticIP .Operator.Role)}}disabled{{end}} placeholder="ex: 10.99.0.10">
+      </div>
+      <div class="form-field">
+        <label>Área / Torre</label>
+        <select name="area_id">
+          <option value="">-- Nenhuma --</option>
+          {{range .Areas}}
+            <option value="{{.ID}}" {{if and $.Item.AreaID (eq .ID (derefInt64 $.Item.AreaID))}}selected{{end}}>{{.Name}} ({{.Code}})</option>
+          {{end}}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Plano</label>
+        <select name="plan_id" {{if and .Item.ID (not (canChangePlan .Operator.Role))}}disabled{{end}}>
+          <option value="">-- Nenhum --</option>
+          {{range .Plans}}
+            <option value="{{.ID}}" {{if and $.Item.PlanID (eq .ID (derefInt64 $.Item.PlanID))}}selected{{end}}>{{.Name}} ({{.RadiusGroup}})</option>
+          {{end}}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Forma de Pagamento</label>
+        <select name="payment_method_code">
+          <option value="">-- Selecione --</option>
+          {{range .PaymentMethods}}
+            <option value="{{.Code}}" {{if eq $.Item.PaymentMethodCode .Code}}selected{{end}}>{{.Label}}</option>
+          {{end}}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Parceria</label>
+        <select name="partner_subscriber_id">
+          <option value="">-- Nenhuma --</option>
+          {{range .Partners}}
+            <option value="{{.ID}}" {{if and $.Item.PartnerSubscriberID (eq .ID (derefInt64 $.Item.PartnerSubscriberID))}}selected{{end}}>{{.Name}} ({{.Username}})</option>
+          {{end}}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Confirmar e Sincronizar RADIUS</button>
+      <a href="/subscribers" class="btn">Cancelar</a>
+    </div>
+  </form>
+</div>
+{{end}}

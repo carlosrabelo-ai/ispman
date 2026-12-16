@@ -1,0 +1,22 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>Relatórios Gerenciais — {{.Provider.Name}}</h1>
+</div>
+
+<div class="kpi-grid">
+  <a class="card" href="/reports/entr"><strong>Entradas (ENTR)</strong><div style="color:#64748b;margin-top:4px;">Novos pagantes por mês</div></a>
+  <a class="card" href="/reports/said"><strong>Saídas (SAID)</strong><div style="color:#64748b;margin-top:4px;">Cancelamentos por mês</div></a>
+  <a class="card" href="/reports/bloq"><strong>Bloqueados (BLOQ)</strong><div style="color:#64748b;margin-top:4px;">Assinantes bloqueados</div></a>
+  <a class="card" href="/reports/canc"><strong>Cancelados (CANC)</strong><div style="color:#64748b;margin-top:4px;">Assinantes cancelados</div></a>
+  <a class="card" href="/reports/aval"><strong>Avaliação (AVAL)</strong><div style="color:#64748b;margin-top:4px;">Contas em período de teste</div></a>
+  <a class="card" href="/reports/cort"><strong>Cortesias (CORT)</strong><div style="color:#64748b;margin-top:4px;">Cortesias e parceiros</div></a>
+  <a class="card" href="/reports/bair"><strong>Bairros (BAIR)</strong><div style="color:#64748b;margin-top:4px;">Distribuição por bairro</div></a>
+  <a class="card" href="/reports/cida"><strong>Cidades (CIDA)</strong><div style="color:#64748b;margin-top:4px;">Distribuição por cidade</div></a>
+  {{if canViewFinancialReports .Operator.Role}}
+  <a class="card" href="/reports/tare"><strong>Áreas/Torres (TARE)</strong><div style="color:#64748b;margin-top:4px;">Pagantes por torre/POP</div></a>
+  <a class="card" href="/reports/tpag"><strong>Pagamentos (TPAG)</strong><div style="color:#64748b;margin-top:4px;">Por forma de pagamento</div></a>
+  <a class="card" href="/reports/tpes"><strong>Pessoas (TPES)</strong><div style="color:#64748b;margin-top:4px;">Física vs Jurídica</div></a>
+  <a class="card" href="/reports/tpla"><strong>Planos e Receita (TPLA)</strong><div style="color:#64748b;margin-top:4px;">Totais e receita mensal</div></a>
+  {{end}}
+</div>
+{{end}}

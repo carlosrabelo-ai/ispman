@@ -1,0 +1,41 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>RADIUS — Sessões On-line ({{.Provider.Name}})</h1>
+  <div>
+    <a href="/radius/online" class="btn btn-primary">On-line</a>
+    <a href="/radius/ips" class="btn">IPs Fixos (radreply)</a>
+  </div>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Login</th>
+        <th>RADIUS User</th>
+        <th>Assinante</th>
+        <th>NAS IP</th>
+        <th>IP Sessão</th>
+        <th>Início</th>
+        <th class="num">Duração (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .List}}
+      <tr>
+        <td class="mono"><strong>{{.Username}}</strong></td>
+        <td class="mono">{{.RadiusUser}}</td>
+        <td><a href="/subscribers/{{.SubscriberID}}/edit">{{.Subscriber}}</a></td>
+        <td class="mono">{{.NASIPAddress}}</td>
+        <td class="mono">{{.FramedIP}}</td>
+        <td class="mono">{{.StartTime.Format "02/01/2006 15:04:05"}}</td>
+        <td class="num mono">{{.SessionTime}}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="7" style="text-align:center;color:#64748b;">Nenhuma sessão ativa no momento para este provedor.</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+  <p style="margin-bottom:0;color:#64748b;"><strong>Total on-line:</strong> {{len .List}}</p>
+</div>
+{{end}}

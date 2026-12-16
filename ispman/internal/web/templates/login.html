@@ -1,0 +1,33 @@
+{{define "login"}}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — ISPMan</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-card">
+      <h1 style="margin-top:0;font-size:22px;">ISPMan RADIUS</h1>
+      <p style="color:#64748b;margin-top:0;">Gestão Multi-Provedor e FreeRADIUS 3</p>
+      {{if .Error}}
+        <div class="alert alert-error">{{.Error}}</div>
+      {{end}}
+      <form method="POST" action="/login">
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="username">Usuário</label>
+          <input id="username" name="username" type="text" value="{{.Username}}" autofocus required>
+        </div>
+        <div class="form-field" style="margin-bottom:16px;">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Entrar</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,65 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} — ISPMan</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      {{if .Provider.LogoURL}}
+        <img src="{{.Provider.LogoURL}}" alt="{{.Provider.Name}}">
+      {{end}}
+      <span>ISPMan{{if .Provider.Name}} · {{.Provider.Name}}{{end}}</span>
+    </div>
+
+    <nav class="nav">
+      <a href="/" class="{{if eq .ActiveNav "dashboard"}}active{{end}}">Dashboard</a>
+      <a href="/subscribers" class="{{if eq .ActiveNav "subscribers"}}active{{end}}">Assinantes</a>
+      <a href="/radius/online" class="{{if eq .ActiveNav "radius"}}active{{end}}">RADIUS</a>
+      {{if canViewReports .Operator.Role}}
+        <a href="/reports" class="{{if eq .ActiveNav "reports"}}active{{end}}">Relatórios</a>
+      {{end}}
+      {{if canManageProvider .Operator.Role}}
+        <a href="/plans" class="{{if eq .ActiveNav "plans"}}active{{end}}">Planos</a>
+        <a href="/areas" class="{{if eq .ActiveNav "areas"}}active{{end}}">Áreas/Torres</a>
+        <a href="/nas" class="{{if eq .ActiveNav "nas"}}active{{end}}">NAS</a>
+        <a href="/operators" class="{{if eq .ActiveNav "operators"}}active{{end}}">Operadores</a>
+      {{end}}
+      {{if canManageAllProviders .Operator.Role}}
+        <a href="/providers" class="{{if eq .ActiveNav "providers"}}active{{end}}">Provedores</a>
+      {{end}}
+    </nav>
+
+    <div class="topbar-right">
+      {{if and (canManageAllProviders .Operator.Role) (gt (len .Providers) 0)}}
+        <form class="provider-switch inline-form" method="POST" action="/switch-provider">
+          <select name="provider_id" onchange="this.form.submit()" title="Alternar provedor ativo">
+            {{range .Providers}}
+              <option value="{{.ID}}" {{if eq .ID $.Provider.ID}}selected{{end}}>{{.Name}} ({{.Slug}})</option>
+            {{end}}
+          </select>
+        </form>
+      {{end}}
+      <span><strong>{{.Operator.Username}}</strong> ({{.Operator.Role}})</span>
+      <form class="inline-form" method="POST" action="/logout">
+        <button type="submit" class="btn btn-sm">Sair</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    {{if .FlashSuccess}}
+      <div class="alert alert-success">{{.FlashSuccess}}</div>
+    {{end}}
+    {{if .FlashError}}
+      <div class="alert alert-error">{{.FlashError}}</div>
+    {{end}}
+    {{template "content" .}}
+  </main>
+</body>
+</html>
+{{end}}

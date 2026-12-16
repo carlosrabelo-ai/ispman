@@ -1,0 +1,93 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>Operadores e Permissões</h1>
+</div>
+
+<div class="card">
+  <h2>{{if .Edit.ID}}Editar Operador: {{.Edit.Username}}{{else}}Novo Operador{{end}}</h2>
+  <form method="POST" action="{{if .Edit.ID}}/operators/{{.Edit.ID}}/edit{{else}}/operators{{end}}">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Usuário</label>
+        <input type="text" name="username" value="{{.Edit.Username}}" {{if .Edit.ID}}readonly{{else}}required{{end}}>
+      </div>
+      <div class="form-field">
+        <label>Nome</label>
+        <input type="text" name="name" value="{{.Edit.Name}}" required>
+      </div>
+      <div class="form-field">
+        <label>Senha {{if .Edit.ID}}(em branco mantém atual){{end}}</label>
+        <input type="password" name="password" {{if not .Edit.ID}}required{{end}}>
+      </div>
+      <div class="form-field">
+        <label>Perfil (Role)</label>
+        <select name="role">
+          <option value="viewer" {{if eq .Edit.Role "viewer"}}selected{{end}}>viewer (consulta)</option>
+          <option value="attendant" {{if eq .Edit.Role "attendant"}}selected{{end}}>attendant (atendimento)</option>
+          <option value="manager" {{if eq .Edit.Role "manager"}}selected{{end}}>manager (gerência)</option>
+          <option value="admin" {{if eq .Edit.Role "admin"}}selected{{end}}>admin (provedor)</option>
+          {{if canManageAllProviders .Operator.Role}}
+            <option value="superadmin" {{if eq .Edit.Role "superadmin"}}selected{{end}}>superadmin (global)</option>
+          {{end}}
+        </select>
+      </div>
+      {{if canManageAllProviders .Operator.Role}}
+      <div class="form-field">
+        <label>Provedor (vazio = Global)</label>
+        <select name="provider_id">
+          <option value="">Global (superadmin)</option>
+          {{range .Providers}}
+            <option value="{{.ID}}" {{if and $.Edit.ProviderID (eq .ID (derefInt64 $.Edit.ProviderID))}}selected{{end}}>{{.Name}}</option>
+          {{end}}
+        </select>
+      </div>
+      {{end}}
+      <div class="form-field">
+        <label>Ativo</label>
+        <select name="active">
+          <option value="true" {{if or (not .Edit.ID) .Edit.Active}}selected{{end}}>Sim</option>
+          <option value="false" {{if and .Edit.ID (not .Edit.Active)}}selected{{end}}>Não</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{if .Edit.ID}}Atualizar Operador{{else}}Criar Operador{{end}}</button>
+      {{if .Edit.ID}}<a href="/operators" class="btn">Cancelar</a>{{end}}
+    </div>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Usuário</th>
+        <th>Nome</th>
+        <th>Perfil</th>
+        <th>Provedor</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .List}}
+      <tr>
+        <td class="mono"><strong>{{.Username}}</strong></td>
+        <td>{{.Name}}</td>
+        <td><span class="badge badge-neutral">{{.Role}}</span></td>
+        <td>{{.ProviderName}}</td>
+        <td>{{if .Active}}<span class="badge badge-active">Ativo</span>{{else}}<span class="badge badge-canceled">Inativo</span>{{end}}</td>
+        <td>
+          <a href="/operators?edit={{.ID}}" class="btn btn-sm">Editar</a>
+          {{if ne .ID $.Operator.ID}}
+          <form class="inline-form" method="POST" action="/operators/{{.ID}}/delete" onsubmit="return confirm('Excluir operador?');">
+            <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+          </form>
+          {{end}}
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

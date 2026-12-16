@@ -1,0 +1,62 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>Áreas / Torres — {{.Provider.Name}}</h1>
+</div>
+
+<div class="card">
+  <h2>{{if .Edit.ID}}Editar Área: {{.Edit.Code}}{{else}}Nova Área / Torre{{end}}</h2>
+  <form method="POST" action="{{if .Edit.ID}}/areas/{{.Edit.ID}}/edit{{else}}/areas{{end}}">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Código</label>
+        <input type="text" name="code" value="{{.Edit.Code}}" required placeholder="ex: TACI">
+      </div>
+      <div class="form-field">
+        <label>Nome</label>
+        <input type="text" name="name" value="{{.Edit.Name}}" required placeholder="TORRE ACIR">
+      </div>
+      <div class="form-field">
+        <label>Ativa</label>
+        <select name="active">
+          <option value="true" {{if or (not .Edit.ID) .Edit.Active}}selected{{end}}>Sim</option>
+          <option value="false" {{if and .Edit.ID (not .Edit.Active)}}selected{{end}}>Não</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{if .Edit.ID}}Atualizar Área{{else}}Adicionar Área{{end}}</button>
+      {{if .Edit.ID}}<a href="/areas" class="btn">Cancelar</a>{{end}}
+    </div>
+  </form>
+</div>
+
+<div class="card table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Nome</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .List}}
+      <tr>
+        <td class="mono">{{.Code}}</td>
+        <td><strong>{{.Name}}</strong></td>
+        <td>{{if .Active}}<span class="badge badge-active">Ativa</span>{{else}}<span class="badge badge-canceled">Inativa</span>{{end}}</td>
+        <td>
+          <a href="/areas?edit={{.ID}}" class="btn btn-sm">Editar</a>
+          <form class="inline-form" method="POST" action="/areas/{{.ID}}/delete" onsubmit="return confirm('Excluir área?');">
+            <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="4" style="text-align:center;color:#64748b;">Nenhuma área cadastrada.</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

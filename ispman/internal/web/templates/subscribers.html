@@ -1,0 +1,95 @@
+{{define "content"}}
+<div class="page-header">
+  <h1>Assinantes — {{.Provider.Name}}</h1>
+  {{if canEditSubscribers .Operator.Role}}
+    <a href="/subscribers/new" class="btn btn-primary">+ Novo Assinante</a>
+  {{end}}
+</div>
+
+<div class="card">
+  <form class="toolbar" method="GET" action="/subscribers">
+    <input type="text" name="q" value="{{.Query}}" placeholder="Buscar login, nome, endereço, telefone, IP...">
+    <select name="status">
+      <option value="">Todos os status</option>
+      <option value="active" {{if eq .Status "active"}}selected{{end}}>Ativo</option>
+      <option value="blocked" {{if eq .Status "blocked"}}selected{{end}}>Bloqueado</option>
+      <option value="canceled" {{if eq .Status "canceled"}}selected{{end}}>Cancelado</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+    <a href="/subscribers" class="btn">Limpar</a>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Login</th>
+          <th>RADIUS User</th>
+          <th>Nome</th>
+          <th>Plano</th>
+          <th>IP Fixo</th>
+          <th>Pagamento</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .List}}
+        <tr>
+          <td class="mono"><strong>{{.Username}}</strong></td>
+          <td class="mono">{{.RadiusUsername}}</td>
+          <td>{{.Name}}</td>
+          <td>{{if .PlanName}}{{.PlanName}}{{else}}-{{end}}</td>
+          <td class="mono">{{if .StaticIP}}{{.StaticIP}}{{else}}-{{end}}</td>
+          <td>{{if .PaymentMethodLabel}}{{.PaymentMethodLabel}}{{else}}-{{end}}</td>
+          <td>
+            {{if eq .Status "active"}}<span class="badge badge-active">Ativo</span>
+            {{else if eq .Status "blocked"}}<span class="badge badge-blocked">Bloqueado</span>
+            {{else}}<span class="badge badge-canceled">Cancelado</span>{{end}}
+          </td>
+          <td style="white-space:nowrap;">
+            <a href="/subscribers/{{.ID}}/sheet" class="btn btn-sm">Ficha</a>
+            {{if canEditSubscribers $.Operator.Role}}
+              <a href="/subscribers/{{.ID}}/edit" class="btn btn-sm">Editar</a>
+            {{end}}
+            {{if canManageLifecycle $.Operator.Role}}
+              {{if eq .Status "active"}}
+                <form class="inline-form" method="POST" action="/subscribers/{{.ID}}/status">
+                  <input type="hidden" name="status" value="blocked">
+                  <button type="submit" class="btn btn-sm btn-warning">Bloquear</button>
+                </form>
+                <form class="inline-form" method="POST" action="/subscribers/{{.ID}}/status">
+                  <input type="hidden" name="status" value="canceled">
+                  <button type="submit" class="btn btn-sm">Cancelar</button>
+                </form>
+              {{else if eq .Status "blocked"}}
+                <form class="inline-form" method="POST" action="/subscribers/{{.ID}}/status">
+                  <input type="hidden" name="status" value="active">
+                  <button type="submit" class="btn btn-sm btn-success">Desbloquear</button>
+                </form>
+                <form class="inline-form" method="POST" action="/subscribers/{{.ID}}/status">
+                  <input type="hidden" name="status" value="canceled">
+                  <button type="submit" class="btn btn-sm">Cancelar</button>
+                </form>
+              {{else}}
+                <form class="inline-form" method="POST" action="/subscribers/{{.ID}}/status">
+                  <input type="hidden" name="status" value="active">
+                  <button type="submit" class="btn btn-sm btn-success">Reativar</button>
+                </form>
+              {{end}}
+            {{end}}
+            {{if canDeleteSubscribers $.Operator.Role}}
+              <form class="inline-form" method="POST" action="/subscribers/{{.ID}}/delete" onsubmit="return confirm('Excluir assinante permanentemente?');">
+                <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+              </form>
+            {{end}}
+          </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="8" style="text-align:center;color:#64748b;">Nenhum assinante encontrado.</td></tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{end}}
